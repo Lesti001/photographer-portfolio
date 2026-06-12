@@ -37,9 +37,6 @@ const CATEGORIES = [
   },
 ]
 
-// A "fotóköteg" rétegei — minden kép ugyanakkora, csak vízszintesen
-// eltolva, így a felül lévő alól mindig kilátszik egy szelet a szomszédos
-// képekből (relative: -1 = előző, 0 = aktív, +1/+2 = következők).
 const STACK_LAYERS = [
   { relative: 2, left: 13, width: 90, opacity: 0.3, blur: 'blur-[2px]', z: 10 },
   { relative: 1, left: 6.5, width: 90, opacity: 0.6, blur: 'blur-[1px]', z: 20 },
@@ -55,7 +52,6 @@ export default function Gallery() {
   const category = CATEGORIES[categoryIndex]
   const total = category.images.length
 
-  // Friss animáció minden kategóriaváltáskor
   useEffect(() => {
     setAnimKey((k) => k + 1)
   }, [categoryIndex])
@@ -66,10 +62,6 @@ export default function Gallery() {
   }
 
   const showNextImage = () => {
-    // Ha az utolsó képet is megnéztük ebben a mappában, lapozzunk tovább
-    // a következő kategóriára — ugyanazzal a lapozós animációval.
-    // (Szándékosan nem setState-updaterben hívjuk a kategóriaváltást,
-    // mert React Strict Mode duplán futtatná, és kategóriát ugorna.)
     if (imageIndex + 1 >= total) {
       showNextCategory()
     } else {
@@ -100,12 +92,6 @@ export default function Gallery() {
         key={animKey}
         className="relative mt-14 h-[60vh] min-h-[480px] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900 sm:h-[72vh] sm:min-h-[560px] animate-category-enter"
       >
-        {/*
-          Lapozható "köteg" hatás: minden réteg ugyanakkora és egymáshoz
-          képest vízszintesen eltolva — így az aktív kép alól kilátszanak
-          az előző/következő képek szélei, mintha egy fotókötegben
-          lapoznánk. A rétegek balról jobbra: előző · aktív · köv. · köv+1.
-        */}
         {STACK_LAYERS.map((layer) => {
           const img = layer.relative === -1 ? imagePrev : imageAt(layer.relative)
           const isActive = layer.relative === 0
