@@ -21,7 +21,7 @@ export default function Footer() {
     <footer className="relative z-10 border-t border-white/10 bg-zinc-950">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-12 text-center sm:flex-row sm:justify-between sm:text-left">
         <div>
-          <p className="font-display text-lg font-semibold tracking-tight text-white">Lesták Szimonetta</p>
+          <p className="font-display text-lg font-semibold tracking-tight text-white">Nagy Ferenc</p>
           <p className="mt-1 text-sm text-white/50">Fotózás — Budapest, Magyarország</p>
         </div>
 
@@ -43,7 +43,7 @@ export default function Footer() {
           ))}
         </ul>
 
-        <p className="text-sm text-white/40">© {new Date().getFullYear()} Lesták Szimonetta. Minden jog fenntartva.</p>
+        <p className="text-sm text-white/40">© {new Date().getFullYear()} Nagy Ferenc. Minden jog fenntartva.</p>
       </div>
     </footer>
   )

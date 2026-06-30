@@ -32,7 +32,7 @@ export default function Navbar() {
           href="#home"
           className="font-display text-lg font-semibold tracking-tight text-white cursor-pointer"
         >
-          Lesták Szimonetta
+          Nagy Ferenc
         </a>
 
         <ul className="hidden items-center gap-8 sm:flex">

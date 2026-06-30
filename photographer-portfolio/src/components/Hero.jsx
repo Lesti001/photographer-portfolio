@@ -150,7 +150,7 @@ export default function Hero({ onProgressChange }) {
           Fotós portfolió oldal
         </p>
         <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight text-white sm:text-6xl md:text-7xl">
-          Lesták Szimonetta
+          Nagy Ferenc
         </h1>
         <p className="mt-5 max-w-xl text-base text-white/80 sm:text-lg">
           Lorem ipsum dolor, sit amet consectetur adipisicing elit.
