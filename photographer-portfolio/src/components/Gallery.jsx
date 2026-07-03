@@ -103,7 +103,7 @@ export default function Gallery() {
               aria-hidden={isActive ? undefined : 'true'}
               loading={isActive ? 'eager' : 'lazy'}
               style={{ zIndex: layer.z, left: `${layer.left}%`, width: `${layer.width}%`, opacity: layer.opacity }}
-              className={`absolute inset-y-0 object-cover transition-all duration-500 ease-out ${layer.blur ?? ''}`}
+              className={`absolute inset-y-0 h-full object-cover transition-all duration-500 ease-out ${layer.blur ?? ''}`}
             />
           )
         })}
